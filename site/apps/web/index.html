@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>梅林電子合聲器</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/main.mjs" type="module"></script>
+</head>
+<body>
+  <main>
+    <header><h1>梅林電子合聲器</h1><p>選擇根音、合聲與波形，即時試聽。</p></header>
+    <section aria-label="合聲控制">
+      <div class="controls">
+        <label>根音 <select id="note"><option value="60">C4</option><option value="62">D4</option><option value="64">E4</option><option value="65">F4</option><option value="67">G4</option><option value="69">A4</option><option value="71">B4</option></select></label>
+        <label>合聲 <select id="voicing"><option value="major">大三和弦</option><option value="minor">小三和弦</option><option value="octave">八度</option><option value="unison">單音</option></select></label>
+        <label>聲源 <select id="source"><option value="meilin">梅林聲庫</option><option value="oscillator">振盪器</option></select></label>
+        <label id="waveform-control" hidden>波形 <select id="waveform"><option value="sine">正弦波</option><option value="triangle">三角波</option><option value="sawtooth">鋸齒波</option></select></label>
+      </div>
+      <div id="voicebank-controls" class="controls voicebank">
+        <label>發音 <select id="phoneme"></select></label>
+        <label>匯入本機聲庫資料夾 <input id="voicebank-folder" type="file" webkitdirectory multiple></label>
+      </div>
+      <p id="voicebank-status" role="status" hidden></p>
+      <label class="volume">音量 <input id="level" type="range" min="0" max="0.5" step="0.01" value="0.18"></label>
+      <button id="play" type="button">試聽合聲</button>
+      <p id="status" role="status"></p>
+    </section>
+    <section aria-labelledby="mandarin-title">
+      <h2 id="mandarin-title">中文句子試聽</h2>
+      <label for="mandarin-input">中文句子</label>
+      <textarea id="mandarin-input" rows="3" maxlength="200" spellcheck="false">你好</textarea>
+      <button id="play-mandarin" type="button">試聽中文</button>
+      <button id="stop-mandarin" type="button" hidden>停止試聽</button>
+      <p id="mandarin-readings" hidden></p>
+      <p id="mandarin-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
