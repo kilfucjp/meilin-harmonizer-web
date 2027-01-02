@@ -20,6 +20,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare the complete Meilin voicebank
         run: python scripts/prepare-meilin-voicebank.py
+      - name: Verify the Web distribution against the release manifest
+        run: sha256sum --quiet --strict --check .github/pages-distribution.sha256
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
